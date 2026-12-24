@@ -12,7 +12,11 @@ const HTML_FILE = path.join(__dirname, 'index.html');
 const VIDEO_FILE = path.join(__dirname, 'buket.mp4');
 
 app.get(['/', '/index.html'], (_req, res) => {
-  res.sendFile(HTML_FILE);
+  res.sendFile(HTML_FILE, {
+    headers: {
+      'Cache-Control': 'no-cache',
+    },
+  });
 });
 
 app.get('/buket.mp4', (_req, res) => {
@@ -20,6 +24,8 @@ app.get('/buket.mp4', (_req, res) => {
     acceptRanges: true,
     headers: {
       'Content-Type': 'video/mp4',
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'public, max-age=86400',
     },
   });
 });
@@ -30,7 +36,11 @@ app.get('/health', (_req, res) => {
 
 app.use((req, res) => {
   if (req.method === 'GET') {
-    return res.sendFile(HTML_FILE);
+    return res.sendFile(HTML_FILE, {
+      headers: {
+        'Cache-Control': 'no-cache',
+      },
+    });
   }
   return res.status(404).end();
 });
